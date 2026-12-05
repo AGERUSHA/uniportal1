@@ -1,0 +1,34 @@
+name: run
+on:
+  push:
+    paths: ['.github/workflows/run.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Zip-ті табу және ашу
+        run: |
+          Z=$(find . -name 'UniPortal*.zip' -not -path './.git/*' | head -1)
+          echo "zip: $Z"
+          unzip -o "$Z" -x '.github/*'
+          rm -f "$Z"
+      - name: Build, миграция, тест, скриншот
+        run: bash tests/ci.sh
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Жоба файлдары, миграция, тест нәтижелері және скриншоттар" || echo "өзгеріс жоқ"
+          git push
