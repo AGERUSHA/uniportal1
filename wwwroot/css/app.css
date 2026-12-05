@@ -1,0 +1,8 @@
+.up-nav { background: #2b2d42; }
+.up-hero { background: linear-gradient(135deg, #2b2d42, #8d5a97); }
+.up-card { transition: transform .12s ease, box-shadow .12s ease; }
+.up-card:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08) !important; }
+.up-avatar { border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1px #dee2e6; }
+.up-avatar-empty { display: inline-flex; align-items: center; justify-content: center; background: #ede7f6; color: #5e35b1; font-weight: 600; }
+.up-search .form-control:focus { box-shadow: none; }
+.min-w-0 { min-width: 0; }

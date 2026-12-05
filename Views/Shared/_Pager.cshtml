@@ -1,0 +1,14 @@
+@* Беттеу. Әр сілтемеге іздеу сөзі (q) қосылады — бет ауысқанда сүзгі жоғалмайды. *@
+@model StudentListViewModel
+@{ var r = Model.Result; }
+<nav aria-label="pager" class="d-flex align-items-center justify-content-between mt-3">
+    <span class="text-secondary small">Барлығы: @r.TotalItems · @r.Page-бет / @r.TotalPages</span>
+    <div class="btn-group">
+        <a class="btn btn-outline-secondary @(r.HasPrevious ? "" : "disabled")" asp-action="Index" asp-route-q="@Model.Q" asp-route-page="@(r.Page - 1)">‹ Артқа</a>
+        @for (var p = 1; p <= r.TotalPages; p++)
+        {
+            <a class="btn @(p == r.Page ? "btn-primary" : "btn-outline-secondary")" asp-action="Index" asp-route-q="@Model.Q" asp-route-page="@p">@p</a>
+        }
+        <a class="btn btn-outline-secondary @(r.HasNext ? "" : "disabled")" asp-action="Index" asp-route-q="@Model.Q" asp-route-page="@(r.Page + 1)">Алға ›</a>
+    </div>
+</nav>

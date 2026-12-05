@@ -1,0 +1,43 @@
+@* Create мен Edit үшін бір форма. enctype="multipart/form-data" — файл жіберу үшін міндетті. *@
+@model StudentFormInput
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "Жаңа студент" : "Студентті өңдеу";
+    var avatarError = ViewData.ModelState[nameof(StudentFormInput.Avatar)]?.Errors.FirstOrDefault()?.ErrorMessage;
+}
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<div class="card border-0 shadow-sm"><div class="card-body p-4">
+<form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.Id)" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="text-danger small"></span></div>
+        <div class="col-md-8"><label asp-for="Specialty" class="form-label"></label><input asp-for="Specialty" class="form-control" /><span asp-validation-for="Specialty" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="Course" class="form-label"></label>
+            <select asp-for="Course" class="form-select">
+                @for (var c = 1; c <= 4; c++) { <option value="@c">@c-курс</option> }
+            </select></div>
+        <div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+        <div class="col-md-6">
+            <label asp-for="Avatar" class="form-label"></label>
+            @* accept — тек браузердегі таңдау сүзгісі; нақты тексеру серверде (DiskAvatarStore.Validate) *@
+            <input asp-for="Avatar" type="file" class="form-control @(avatarError is null ? "" : "is-invalid")" accept="image/jpeg,image/png" />
+            <div class="form-text">JPG/PNG, ең көбі 2 МБ</div>
+            @if (avatarError is not null)
+            {
+                <div class="invalid-feedback d-block" data-test="avatar-error">@avatarError</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.CurrentImagePath))
+            {
+                <div class="mt-2 small text-secondary d-flex align-items-center gap-2">
+                    <img src="@Model.CurrentImagePath" class="up-avatar" style="width:40px;height:40px" alt="" /> Ағымдағы сурет
+                </div>
+            }
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Сақтау</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Болдырмау</a>
+    </div>
+</form>
+</div></div>

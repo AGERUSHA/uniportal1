@@ -1,0 +1,52 @@
+@model StudentListViewModel
+@{
+    ViewData["Title"] = "Студенттер";
+    var isAdmin = User.IsInRole(Roles.Admin);
+}
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Студенттер каталогы</h1>
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn btn-primary">+ Жаңа студент</a>
+    }
+</div>
+
+@* GET формасы: іздеу сөзі URL-да тұрады (?q=...) *@
+<form method="get" asp-action="Index" class="input-group mb-3 up-search">
+    <span class="input-group-text">🔎</span>
+    <input name="q" value="@Model.Q" class="form-control" placeholder="Аты, тегі немесе мамандығы..." aria-label="Іздеу" />
+    <button class="btn btn-dark" type="submit">Табу</button>
+    @if (!string.IsNullOrEmpty(Model.Q))
+    {
+        <a class="btn btn-outline-secondary" asp-action="Index">✕</a>
+    }
+</form>
+
+@if (Model.Result.TotalItems == 0)
+{
+    <div class="text-center text-secondary py-5 up-empty">
+        <div class="fs-1">🗂️</div>
+        <p class="mb-0">«@Model.Q» сұрауы бойынша студент табылмады.</p>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var s in Model.Result.Items)
+        {
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm up-card">
+                    <div class="card-body d-flex gap-3 align-items-center">
+                        @{ ViewData["Size"] = 56; }
+                        <partial name="_AvatarBadge" model="s" />
+                        <div class="flex-grow-1 min-w-0">
+                            <a asp-action="Details" asp-route-id="@s.Id" class="stretched-link text-decoration-none fw-semibold text-body">@s.DisplayName</a>
+                            <div class="small text-secondary text-truncate">@s.Specialty · @s.Course-курс</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <partial name="_Pager" model="Model" />
+}

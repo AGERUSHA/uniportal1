@@ -1,0 +1,18 @@
+@model Student
+@{ ViewData["Title"] = Model.DisplayName; ViewData["Size"] = 128; }
+<div class="card border-0 shadow-sm"><div class="card-body p-4 d-flex flex-wrap gap-4 align-items-center">
+    <partial name="_AvatarBadge" model="Model" />
+    <div>
+        <h1 class="h3 mb-1">@Model.DisplayName</h1>
+        <p class="text-secondary mb-2">@Model.Specialty · @Model.Course-курс</p>
+        <p class="mb-0"><a href="mailto:@Model.Email">@Model.Email</a></p>
+    </div>
+</div></div>
+<div class="mt-3 d-flex gap-2">
+    <a asp-action="Index" class="btn btn-outline-secondary">‹ Каталог</a>
+    @if (User.IsInRole(Roles.Admin))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Өңдеу</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Өшіру</a>
+    }
+</div>

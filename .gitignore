@@ -1,0 +1,27 @@
+## .NET
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+## Дерекқор (SQLite) — репозиторийге түспейді, миграциядан құрылады
+*.db
+*.db-shm
+*.db-wal
+
+## Пайдаланушылар жүктеген аватарлар (бума .gitkeep арқылы қалады)
+App_Data/uploads/avatars/*
+!App_Data/uploads/avatars/.gitkeep
+
+## Құпиялар
+secrets.json
+appsettings.*.local.json
+
+## Тест скриптінің уақытша файлдары
+tests/node_modules/
+tests/package-lock.json
+tests/tmp/

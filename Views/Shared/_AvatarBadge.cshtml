@@ -1,0 +1,11 @@
+@* Аватар: сурет бар болса — сурет, болмаса — бас әріптер. Өлшемі ViewData["Size"] (әдепкі 48). *@
+@model Student
+@{ var size = ViewData["Size"] as int? ?? 48; }
+@if (Model.ProfileImagePath is { Length: > 0 } src)
+{
+    <img src="@src" alt="@Model.DisplayName" class="up-avatar" style="width:@(size)px;height:@(size)px" />
+}
+else
+{
+    <div class="up-avatar up-avatar-empty" style="width:@(size)px;height:@(size)px;font-size:@(size * 5 / 12)px" title="Сурет жүктелмеген">@Model.Initials</div>
+}

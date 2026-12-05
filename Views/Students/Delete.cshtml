@@ -1,0 +1,13 @@
+@model Student
+@{ ViewData["Title"] = "Өшіру"; ViewData["Size"] = 64; }
+<div class="card border-danger-subtle shadow-sm"><div class="card-body p-4">
+    <h1 class="h4">Студентті өшіру</h1>
+    <div class="d-flex gap-3 align-items-center my-3">
+        <partial name="_AvatarBadge" model="Model" />
+        <div><strong>@Model.DisplayName</strong><div class="text-secondary small">@Model.Specialty</div></div>
+    </div>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Иә, өшіру</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Жоқ</a>
+    </form>
+</div></div>
